@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beauty Salon Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hair-female: #fdf0f5;
+    --hair-male: #edf4fb;
+    --hair-master-female: #f5f0fd;
+    --hair-master-male: #edf8f1;
+    --nail: #fdf5ed;
+    --lash: #fdf0f0;
+    --massage: #f0f8f5;
+    --child: #fff8ed;
+    --accent: #2c2c2c;
+    --soft: #888;
+    --radius: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f9f6f2;
+    color: var(--accent);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  header {
+    text-align: center;
+    padding: 48px 24px 28px;
+    background: linear-gradient(160deg, #fff8f3 0%, #f9f0f8 100%);
+    border-bottom: 1px solid #e8ddd5;
+    position: relative;
+  }
+
+  header::after {
+    content: '✦';
+    display: block;
+    font-size: 13px;
+    letter-spacing: 8px;
+    color: #c9a89a;
+    margin-top: 10px;
+    opacity: 0.6;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 6vw, 38px);
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: #2c1f1a;
+  }
+
+  header p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #a08880;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 20px 16px 0;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    background: #f9f6f2;
+    z-index: 10;
+    padding-bottom: 0;
+    border-bottom: 1px solid #e8ddd5;
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 9px 16px 10px;
+    border: none;
+    border-radius: 10px 10px 0 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #888;
+    background: transparent;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+  }
+
+  .tab-btn.active {
+    color: #2c1f1a;
+    background: white;
+    border: 1px solid #e8ddd5;
+    border-bottom: 1px solid white;
+  }
+
+  .sections {
+    padding: 24px 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .section {
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .category-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+
+  .category-header {
+    padding: 18px 22px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .category-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .category-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c1f1a;
+    letter-spacing: 0.2px;
+  }
+
+  .category-body {
+    background: rgba(255,255,255,0.55);
+    padding: 6px 0 10px;
+  }
+
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 9px 22px;
+    transition: background 0.15s;
+  }
+
+  .menu-item:hover { background: rgba(255,255,255,0.4); }
+
+  .item-name {
+    font-size: 14px;
+    font-weight: 400;
+    color: #3a2f2a;
+    flex: 1;
+    padding-right: 12px;
+  }
+
+  .item-price {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #8b6a5e;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .divider {
+    height: 1px;
+    background: rgba(0,0,0,0.05);
+    margin: 2px 22px;
+  }
+
+  /* Section colors */
+  .bg-master-female { background: var(--hair-master-female); }
+  .bg-master-male   { background: var(--hair-master-male); }
+  .bg-female        { background: var(--hair-female); }
+  .bg-male          { background: var(--hair-male); }
+  .bg-child         { background: var(--child); }
+  .bg-nail          { background: var(--nail); }
+  .bg-lash          { background: var(--lash); }
+  .bg-massage       { background: var(--massage); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #b09080;
+    margin-bottom: 14px;
+    padding: 0 4px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #bbb;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Beauty Salon</h1>
+  <p>Үнийн жагсаалт · Price List</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('hair')">💇 Үс засалт</button>
+  <button class="tab-btn" onclick="showTab('nail')">💅 Хумс</button>
+  <button class="tab-btn" onclick="showTab('lash')">✨ Сормуус</button>
+  <button class="tab-btn" onclick="showTab('massage')">🌿 Массаж</button>
+  <button class="tab-btn" onclick="showTab('child')">🧒 Хүүхэд</button>
+</div>
+
+<div class="sections">
+
+  <!-- ========== ҮС ЗАСАЛТ ========== -->
+  <div class="section active" id="tab-hair">
+
+    <div class="section-label">Мастер Үсчин — Эмэгтэй</div>
+
+    <div class="category-card">
+      <div class="category-header bg-master-female">
+        <span class="category-icon">👩‍🦱</span>
+        <span class="category-title">Мастер Үсчин · Эмэгтэй</span>
+      </div>
+      <div class="category-body">
+        <div class="menu-item"><span class="item-name">Тайралт</span><span class="item-price">120,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Сэнс · Ороолт</span><span class="item-price">45,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Гоёлын засалт</span><span class="item-price">150,000–200,000₮</span></div>
+      </div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-header bg-master-male">
+        <span class="category-icon">👨‍🦱</span>
+        <span class="category-title">Мастер Үсчин · Эрэгтэй</span>
+      </div>
+      <div class="category-body">
+        <div class="menu-item"><span class="item-name">Засалт</span><span class="item-price">80,000–100,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Сэнс</span><span class="item-price">30,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Будаг</span><span class="item-price">50,000₮</span></div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:6px">Эмэгтэй</div>
+
+    <div class="category-card">
+      <div class="category-header bg-female">
+        <span class="category-icon">🌸</span>
+        <span class="category-title">Эмэгтэй үс засалт</span>
+      </div>
+      <div class="category-body">
+        <div class="menu-item"><span class="item-name">Тайралт</span><span class="item-price">50,000–60,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Сэнс · Индүү · Ороол</span><span class="item-price">35,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Будаг</span><span class="item-price">95,000–200,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Уг будаг</span><span class="item-price">70,000–90,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Омбре болон сортой будаг</span><span class="item-price">180,000–380,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Гоёлын засалт</span><span class="item-price">50,000–80,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Шулуун хими</span><span class="item-price">100,000–180,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Буржгар хими</span><span class="item-price">100,000–180,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Сүлжээс</span><span class="item-price">50,000–150,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Тэжээлийн тос</span><span class="item-price">50,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Хуйх цэвэрлэгээ</span><span class="item-price">40,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Чёлк тайралт</span><span class="item-price">10,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Угаалт</span><span class="item-price">15,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Уураг</span><span class="item-price">95,000–120,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Хувь будаг</span><span class="item-price">40,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Спа</span><span class="item-price">150,000₮</span></div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:6px">Эрэгтэй</div>
+
+    <div class="category-card">
+      <div class="category-header bg-male">
+        <span class="category-icon">🧔</span>
+        <span class="category-title">Эрэгтэй үс засалт</span>
+      </div>
+      <div class="category-body">
+        <div class="menu-item"><span class="item-name">Засалт</span><span class="item-price">40,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Сэнс</span><span class="item-price">10,000–15,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Будаг</span><span class="item-price">40,000–50,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Гоёлын будаг</span><span class="item-price">70,000–120,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Цайруулалт (нэг удаагийх)</span><span class="item-price">70,000–170,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Сор</span><span class="item-price">100,000–180,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Буржгар хими</span><span class="item-price">100,000–150,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Тэжээлийн тос</span><span class="item-price">50,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Хуйх цэвэрлэгээ</span><span class="item-price">40,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Үс хусалт</span><span class="item-price">15,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Спа</span><span class="item-price">100,000₮</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========== ХУМС ========== -->
+  <div class="section" id="tab-nail">
+    <div class="category-card">
+      <div class="category-header bg-nail">
+        <span class="category-icon">💅</span>
+        <span class="category-title">Маникюр</span>
+      </div>
+      <div class="category-body">
+        <div class="menu-item"><span class="item-name">Маникюр цэвэрлэгээ</span><span class="item-price">25,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Энгийн гелен будалт</span><span class="item-price">50,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Смарт хумс</span><span class="item-price">90,000–110,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Поль хумс</span><span class="item-price">100,000–120,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Хумс нөхөлт</span><span class="item-price">5,000–10,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Будаг арилгалт</span><span class="item-price">10,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Хумс салгалт</span><span class="item-price">20,000–25,000₮</span></div>
+      </div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-header bg-nail" style="background:#f5f0e8">
+        <span class="category-icon">🦶</span>
+        <span class="category-title">Педикюр</span>
+      </div>
+      <div class="category-body">
+        <div class="menu-item"><span class="item-name">Эмэгтэй педикюр</span><span class="item-price">75,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Эрэгтэй педикюр</span><span class="item-price">65,000₮</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== СОРМУУС ========== -->
+  <div class="section" id="tab-lash">
+    <div class="category-card">
+      <div class="category-header bg-lash">
+        <span class="category-icon">✨</span>
+        <span class="category-title">Сормуус суулгалт</span>
+      </div>
+      <div class="category-body">
+        <div class="menu-item"><span class="item-name">3D Сормуус</span><span class="item-price">70,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">4D Сормуус</span><span class="item-price">80,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Volume Сормуус</span><span class="item-price">90,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Сормуус салгалт</span><span class="item-price">15,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Сормуус нөхөлт (14–21 хоног)</span><span class="item-price">50,000₮</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== МАССАЖ ========== -->
+  <div class="section" id="tab-massage">
+    <div class="category-card">
+      <div class="category-header bg-massage">
+        <span class="category-icon">🌿</span>
+        <span class="category-title">Массаж · Бариа</span>
+      </div>
+      <div class="category-body">
+        <div class="menu-item"><span class="item-name">Бүтэн бие бариа</span><span class="item-price">70,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Хөл массаж (60 мин)</span><span class="item-price">70,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Хэсэгчилсэн бариа (30 мин)</span><span class="item-price">40,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Чихний лаа · Толгойн бариа</span><span class="item-price">50,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Бумба</span><span class="item-price">20,000₮</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ХҮҮХЭД ========== -->
+  <div class="section" id="tab-child">
+    <div class="category-card">
+      <div class="category-header bg-child">
+        <span class="category-icon">🧒</span>
+        <span class="category-title">Хүүхэд (10 нас хүртэл)</span>
+      </div>
+      <div class="category-body">
+        <div class="menu-item"><span class="item-name">Тайралт</span><span class="item-price">40,000–50,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Засалт</span><span class="item-price">35,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Буржгар хими</span><span class="item-price">100,000–120,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Ороолт</span><span class="item-price">35,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Сор</span><span class="item-price">95,000–150,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Хусалт</span><span class="item-price">10,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Чёлк</span><span class="item-price">10,000₮</span></div>
+        <div class="divider"></div>
+        <div class="menu-item"><span class="item-name">Угаалт</span><span class="item-price">15,000₮</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>© Beauty Salon · Бүх үнэ MNT-ээр</footer>
+
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+</script>
+</body>
+</html>
